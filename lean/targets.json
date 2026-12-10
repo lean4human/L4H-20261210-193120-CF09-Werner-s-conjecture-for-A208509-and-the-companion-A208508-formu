@@ -24,6 +24,30 @@
           "value": "Kimberling 的 OEIS 条目 A208508 与 A208509 给出了这对多项式的系数三角形,Knud Werner 对 A208509 的系数猜想了一个封闭的二项式公式。本文后续推论(列、母函数、行和)均由该公式推出。\n\n证明对系数递推使用 Pascal 恒等式做联立归纳,同时处理 $v$ 与 $u$ 的公式(包括 $u_n$ 的例外常数项)。另一条途径是通过 Pascal 行多项式 $(2+t)(1+t)^{n-1}$(Barry 2013)。公式对所有 $k$(包括超出次数的情形)成立,从而得到次数结论。"
         }
       },
+      "review": {
+        "boundary_cases": "$n=1$ included ($u_1=v_1=1$); $k$ beyond the degree included (coefficients 0). $k=0$ for $u_n$ gives $1$.",
+        "correspondence": {
+          "conclusion": "$[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$, $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf1_{k=0}$, $\\deg v_n=\\lfloor(n-1)/2\\rfloor$, $\\deg u_n=\\lfloor n/2\\rfloor$.",
+          "correspondence": "`a208509Pair` follows eq. (pair) exactly, with stage s = source index n = s+1, and `a208509U n`/`a208509V n` are used only under `1 ≤ n`, so the truncated `n - 1` is exact. Both coefficient identities are stated for every k, including coefficients above the degree; `Nat.choose` returns 0 for r > m as the source convention requires; the indicator is `if k = 0 then 1 else 0`. The degree claims use `Polynomial.degree = ((n-1)/2 : ℕ)` and `(n/2 : ℕ)`, which are exactly the floors in the source and also rule out the zero polynomial. I checked u_1 = 1 (degree 0 = 1/2) and v_5 = 9+14x+x^2 against the formulas. The main_result role is right: this is the proof of Werner's conjecture together with the companion formula.",
+          "definitions": "$u_n,v_n\\in\\mathbb Z[x]$ for $n\\geq1$: $u_1=v_1=1$, $u_{n+1}=u_n+xv_n$, $v_{n+1}=u_n+v_n+1$. Binomial coefficients $\\binom mr=0$ for $r>m$ (source convention). $\\mathbf 1_{k=0}$ is 1 if $k=0$ and 0 otherwise.",
+          "hypotheses": "$n\\geq1$, $k\\geq0$. No other hypotheses.",
+          "reviewer": "site-review-zcSEr0OCEnhunRVWuQleCUYQ-4cTPnemf-OL6nEw1RI",
+          "scope": "Original curated target direct-60868faf4abce27f12fb539a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $u_n,v_n\\in\\mathbb Z[x]$ be defined by $u_1=v_1=1$, $u_{n+1}=u_n+xv_n$, $v_{n+1}=u_n+v_n+1$ (Kimberling's OEIS A208508/A208509). Binomials $\\binom mr$ vanish for $r>m$. Then for all $n\\ge1$ and $k\\ge0$: $[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$ and $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf 1_{k=0}$, where $\\mathbf 1_{k=0}$ is $1$ if $k=0$ and $0$ otherwise. Consequently $\\deg v_n=\\lfloor (n-1)/2\\rfloor$ and $\\deg u_n=\\lfloor n/2\\rfloor$."
+        },
+        "dependencies": "Pascal's identity; induction on the coefficient recurrence. Alternative proof via $W_n=(2+t)(1+t)^{n-1}$ (Barry 2013).",
+        "domains": "$n,k\\in\\mathbb N$; coefficients in $\\mathbb Z$.",
+        "evidence": {
+          "audit_sha256": "38c6bd9c55b763f402fb46550be6b1fa759aaad040363b4d58bfda1b8dd94e0a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1df5e182913324a17347d40a5c166d2e4f8d3ee42456932f97ab30a7d78a3e95"
+        },
+        "nonvacuity": "Hypotheses are just index ranges; e.g. $v_5=9+14x+x^2$, $u_5=1+16x+6x^2$ (source examples).",
+        "preparer": "site-publication-f7affd7e58bda3c8062db951aa8d50e09e8d5901",
+        "reviewer": "site-review-zcSEr0OCEnhunRVWuQleCUYQ-4cTPnemf-OL6nEw1RI",
+        "source_sha256": "a93b402bf0e4546a3f4ca0f00d18d0d3e672e7dfab8c29095298288925556f06",
+        "target_digest": "18caa47d467a1cfe7732c309fae6aeecf68a59362526f01bb9b8a150e8e7f64e"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "f7affd7e58bda3c8062db951aa8d50e09e8d5901",
         "sha256": "a93b402bf0e4546a3f4ca0f00d18d0d3e672e7dfab8c29095298288925556f06"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18caa47d467a1cfe7732c309fae6aeecf68a59362526f01bb9b8a150e8e7f64e"
     }
   }
