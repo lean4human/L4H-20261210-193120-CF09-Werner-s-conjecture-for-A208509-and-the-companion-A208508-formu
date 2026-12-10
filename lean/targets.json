@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-193120-CF09-Werner-s-conjecture-for-A208509-and-the-companion-A208508-formu",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $u_n,v_n\\in\\mathbb Z[x]$ be defined by $u_1=v_1=1$, $u_{n+1}=u_n+xv_n$, $v_{n+1}=u_n+v_n+1$ (Kimberling's OEIS A208508/A208509). Binomials $\\binom mr$ vanish for $r>m$. Then for all $n\\ge1$ and $k\\ge0$: $[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$ and $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf 1_{k=0}$, where $\\mathbf 1_{k=0}$ is $1$ if $k=0$ and $0$ otherwise. Consequently $\\deg v_n=\\lfloor (n-1)/2\\rfloor$ and $\\deg u_n=\\lfloor n/2\\rfloor$.",
+          "title": "Werner's conjecture for A208509 and the companion A208508 formula",
+          "value": "Kimberling's OEIS entries A208508 and A208509 give the coefficient triangles of this polynomial pair, and Knud Werner conjectured a closed binomial formula for the A208509 coefficients. All later corollaries of the note (columns, generating functions, row sums) derive from this formula.\n\nThe proof is a simultaneous induction on the coefficient recurrences using Pascal's identity, treating the $v$- and $u$-formulas together (with the exceptional constant term of $u_n$). An alternative route goes through the Pascal row polynomial $(2+t)(1+t)^{n-1}$ (Barry 2013). The formulas hold for all $k$, including beyond the degree, which yields the degree statements."
+        },
+        "zh": {
+          "statement": "设 $u_n,v_n\\in\\mathbb Z[x]$ 由 $u_1=v_1=1$,$u_{n+1}=u_n+xv_n$,$v_{n+1}=u_n+v_n+1$ 定义(Kimberling 的 OEIS A208509/A208508)。约定 $r>m$ 时 $\\binom mr=0$。则对所有 $n\\ge1$、$k\\ge0$:$[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$,且 $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf 1_{k=0}$,其中 $k=0$ 时 $\\mathbf 1_{k=0}=1$,否则为 $0$。因此 $\\deg v_n=\\lfloor (n-1)/2\\rfloor$,$\\deg u_n=\\lfloor n/2\\rfloor$。",
+          "title": "Werner 猜想(A208509)及 A208508 的配套公式",
+          "value": "Kimberling 的 OEIS 条目 A208508 与 A208509 给出了这对多项式的系数三角形,Knud Werner 对 A208509 的系数猜想了一个封闭的二项式公式。本文后续推论(列、母函数、行和)均由该公式推出。\n\n证明对系数递推使用 Pascal 恒等式做联立归纳,同时处理 $v$ 与 $u$ 的公式(包括 $u_n$ 的例外常数项)。另一条途径是通过 Pascal 行多项式 $(2+t)(1+t)^{n-1}$(Barry 2013)。公式对所有 $k$(包括超出次数的情形)成立,从而得到次数结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 33–37, 57–65",
+        "path": "README.md",
+        "prior_credit": "Proved by H. Ma and W. Zhang. The conjecture is Knud Werner's, stated in OEIS A208509 (Formula, revision 28). The binomial arrays already appear in Knuth (1993, pp. 285-286), André-Jeannin (1994) and Barry (2013); the note supplies an exact reindexing and parity decomposition.",
+        "revision": "f7affd7e58bda3c8062db951aa8d50e09e8d5901",
+        "sha256": "a93b402bf0e4546a3f4ca0f00d18d0d3e672e7dfab8c29095298288925556f06"
+      },
+      "state": "preparing",
+      "target_digest": "18caa47d467a1cfe7732c309fae6aeecf68a59362526f01bb9b8a150e8e7f64e"
+    }
+  }
 }
