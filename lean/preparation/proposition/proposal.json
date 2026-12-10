@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $u_n,v_n\\in\\mathbb Z[x]$ be defined by $u_1=v_1=1$, $u_{n+1}=u_n+xv_n$, $v_{n+1}=u_n+v_n+1$ (Kimberling's OEIS A208508/A208509). Binomials $\\binom mr$ vanish for $r>m$. Then for all $n\\ge1$ and $k\\ge0$: $[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$ and $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf 1_{k=0}$, where $\\mathbf 1_{k=0}$ is $1$ if $k=0$ and $0$ otherwise. Consequently $\\deg v_n=\\lfloor (n-1)/2\\rfloor$ and $\\deg u_n=\\lfloor n/2\\rfloor$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Polynomial\n\n-- Source (note.tex, eq. (pair)): polynomials in ℤ[x] with u_1 = v_1 = 1 and\n-- u_{n+1} = u_n + x v_n, v_{n+1} = u_n + v_n + 1.\n-- `a208509Pair s` is the pair (u_{s+1}, v_{s+1}) (stage s corresponds to n = s+1).\nnoncomputable def a208509Pair : ℕ → Polynomial ℤ × Polynomial ℤ\n  | 0 => (1, 1)\n  | s + 1 => ((a208509Pair s).1 + X * (a208509Pair s).2,\n              (a208509Pair s).1 + (a208509Pair s).2 + 1)\n\n-- u_n for n ≥ 1 (source index)\nnoncomputable def a208509U (n : ℕ) : Polynomial ℤ := (a208509Pair (n - 1)).1\n\n-- v_n for n ≥ 1 (source index)\nnoncomputable def a208509V (n : ℕ) : Polynomial ℤ := (a208509Pair (n - 1)).2\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → ∀ k : ℕ,\n      (a208509V n).coeff k = ((n - 1).choose (2 * k + 1) : ℤ) + (n.choose (2 * k + 1) : ℤ) ∧\n      (a208509U n).coeff k =\n        ((n - 1).choose (2 * k) : ℤ) + (n.choose (2 * k) : ℤ) - (if k = 0 then 1 else 0)) ∧\n  (∀ n : ℕ, 1 ≤ n →\n      (a208509V n).degree = (((n - 1) / 2 : ℕ) : WithBot ℕ) ∧\n      (a208509U n).degree = ((n / 2 : ℕ) : WithBot ℕ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f7affd7e58bda3c8062db951aa8d50e09e8d5901",
+  "reading": {
+    "en": {
+      "contribution": "The proof is a simultaneous induction on the coefficient recurrences using Pascal's identity, treating the $v$- and $u$-formulas together (with the exceptional constant term of $u_n$). An alternative route goes through the Pascal row polynomial $(2+t)(1+t)^{n-1}$ (Barry 2013). The formulas hold for all $k$, including beyond the degree, which yields the degree statements.",
+      "credit": "Proved by H. Ma and W. Zhang. The conjecture is Knud Werner's, stated in OEIS A208509 (Formula, revision 28). The binomial arrays already appear in Knuth (1993, pp. 285-286), André-Jeannin (1994) and Barry (2013); the note supplies an exact reindexing and parity decomposition.",
+      "motivation": "Kimberling's OEIS entries A208508 and A208509 give the coefficient triangles of this polynomial pair, and Knud Werner conjectured a closed binomial formula for the A208509 coefficients. All later corollaries of the note (columns, generating functions, row sums) derive from this formula.",
+      "statement": "Let $u_n,v_n\\in\\mathbb Z[x]$ be defined by $u_1=v_1=1$, $u_{n+1}=u_n+xv_n$, $v_{n+1}=u_n+v_n+1$ (Kimberling's OEIS A208508/A208509). Binomials $\\binom mr$ vanish for $r>m$. Then for all $n\\ge1$ and $k\\ge0$: $[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$ and $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf 1_{k=0}$, where $\\mathbf 1_{k=0}$ is $1$ if $k=0$ and $0$ otherwise. Consequently $\\deg v_n=\\lfloor (n-1)/2\\rfloor$ and $\\deg u_n=\\lfloor n/2\\rfloor$.",
+      "title": "Werner's conjecture for A208509 and the companion A208508 formula"
+    },
+    "zh": {
+      "contribution": "证明对系数递推使用 Pascal 恒等式做联立归纳,同时处理 $v$ 与 $u$ 的公式(包括 $u_n$ 的例外常数项)。另一条途径是通过 Pascal 行多项式 $(2+t)(1+t)^{n-1}$(Barry 2013)。公式对所有 $k$(包括超出次数的情形)成立,从而得到次数结论。",
+      "credit": "由 H. Ma 与 W. Zhang 证明。该猜想由 Knud Werner 在 OEIS A208509(Formula,修订版 28)中提出。这些二项式数组已见于 Knuth(1993,第285-286页)、André-Jeannin(1994)和 Barry(2013);本文给出了精确的重新标号与奇偶分解。",
+      "motivation": "Kimberling 的 OEIS 条目 A208508 与 A208509 给出了这对多项式的系数三角形,Knud Werner 对 A208509 的系数猜想了一个封闭的二项式公式。本文后续推论(列、母函数、行和)均由该公式推出。",
+      "statement": "设 $u_n,v_n\\in\\mathbb Z[x]$ 由 $u_1=v_1=1$,$u_{n+1}=u_n+xv_n$,$v_{n+1}=u_n+v_n+1$ 定义(Kimberling 的 OEIS A208509/A208508)。约定 $r>m$ 时 $\\binom mr=0$。则对所有 $n\\ge1$、$k\\ge0$:$[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$,且 $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf 1_{k=0}$,其中 $k=0$ 时 $\\mathbf 1_{k=0}=1$,否则为 $0$。因此 $\\deg v_n=\\lfloor (n-1)/2\\rfloor$,$\\deg u_n=\\lfloor n/2\\rfloor$。",
+      "title": "Werner 猜想(A208509)及 A208508 的配套公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-193120-CF09-Werner-s-conjecture-for-A208509-and-the-companion-A208508-formu",
+  "review_scope": {
+    "boundary_cases": "$n=1$ included ($u_1=v_1=1$); $k$ beyond the degree included (coefficients 0). $k=0$ for $u_n$ gives $1$.",
+    "correspondence": {
+      "conclusion": "$[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$, $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf1_{k=0}$, $\\deg v_n=\\lfloor(n-1)/2\\rfloor$, $\\deg u_n=\\lfloor n/2\\rfloor$.",
+      "correspondence": "`a208509Pair` follows eq. (pair) exactly, with stage s = source index n = s+1, and `a208509U n`/`a208509V n` are used only under `1 ≤ n`, so the truncated `n - 1` is exact. Both coefficient identities are stated for every k, including coefficients above the degree; `Nat.choose` returns 0 for r > m as the source convention requires; the indicator is `if k = 0 then 1 else 0`. The degree claims use `Polynomial.degree = ((n-1)/2 : ℕ)` and `(n/2 : ℕ)`, which are exactly the floors in the source and also rule out the zero polynomial. I checked u_1 = 1 (degree 0 = 1/2) and v_5 = 9+14x+x^2 against the formulas. The main_result role is right: this is the proof of Werner's conjecture together with the companion formula.",
+      "definitions": "$u_n,v_n\\in\\mathbb Z[x]$ for $n\\geq1$: $u_1=v_1=1$, $u_{n+1}=u_n+xv_n$, $v_{n+1}=u_n+v_n+1$. Binomial coefficients $\\binom mr=0$ for $r>m$ (source convention). $\\mathbf 1_{k=0}$ is 1 if $k=0$ and 0 otherwise.",
+      "hypotheses": "$n\\geq1$, $k\\geq0$. No other hypotheses.",
+      "reviewer": "site-review-zcSEr0OCEnhunRVWuQleCUYQ-4cTPnemf-OL6nEw1RI",
+      "scope": "Original curated target direct-60868faf4abce27f12fb539a / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $u_n,v_n\\in\\mathbb Z[x]$ be defined by $u_1=v_1=1$, $u_{n+1}=u_n+xv_n$, $v_{n+1}=u_n+v_n+1$ (Kimberling's OEIS A208508/A208509). Binomials $\\binom mr$ vanish for $r>m$. Then for all $n\\ge1$ and $k\\ge0$: $[x^k]v_n=\\binom{n-1}{2k+1}+\\binom n{2k+1}$ and $[x^k]u_n=\\binom{n-1}{2k}+\\binom n{2k}-\\mathbf 1_{k=0}$, where $\\mathbf 1_{k=0}$ is $1$ if $k=0$ and $0$ otherwise. Consequently $\\deg v_n=\\lfloor (n-1)/2\\rfloor$ and $\\deg u_n=\\lfloor n/2\\rfloor$."
+    },
+    "dependencies": "Pascal's identity; induction on the coefficient recurrence. Alternative proof via $W_n=(2+t)(1+t)^{n-1}$ (Barry 2013).",
+    "domains": "$n,k\\in\\mathbb N$; coefficients in $\\mathbb Z$.",
+    "nonvacuity": "Hypotheses are just index ranges; e.g. $v_5=9+14x+x^2$, $u_5=1+16x+6x^2$ (source examples).",
+    "preparer": "site-publication-f7affd7e58bda3c8062db951aa8d50e09e8d5901",
+    "reviewer": "site-review-zcSEr0OCEnhunRVWuQleCUYQ-4cTPnemf-OL6nEw1RI",
+    "source_sha256": "a93b402bf0e4546a3f4ca0f00d18d0d3e672e7dfab8c29095298288925556f06",
+    "target_digest": "18caa47d467a1cfe7732c309fae6aeecf68a59362526f01bb9b8a150e8e7f64e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 33–37, 57–65",
+    "path": "README.md",
+    "prior_credit": "Proved by H. Ma and W. Zhang. The conjecture is Knud Werner's, stated in OEIS A208509 (Formula, revision 28). The binomial arrays already appear in Knuth (1993, pp. 285-286), André-Jeannin (1994) and Barry (2013); the note supplies an exact reindexing and parity decomposition.",
+    "revision": "f7affd7e58bda3c8062db951aa8d50e09e8d5901",
+    "sha256": "a93b402bf0e4546a3f4ca0f00d18d0d3e672e7dfab8c29095298288925556f06"
+  },
+  "source_digest": "a93b402bf0e4546a3f4ca0f00d18d0d3e672e7dfab8c29095298288925556f06",
+  "sources": {
+    "README.md": {
+      "sha256": "a93b402bf0e4546a3f4ca0f00d18d0d3e672e7dfab8c29095298288925556f06"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n-- Source (note.tex, eq. (pair)): polynomials in ℤ[x] with u_1 = v_1 = 1 and\n-- u_{n+1} = u_n + x v_n, v_{n+1} = u_n + v_n + 1.\n-- `a208509Pair s` is the pair (u_{s+1}, v_{s+1}) (stage s corresponds to n = s+1).\nnoncomputable def a208509Pair : ℕ → Polynomial ℤ × Polynomial ℤ\n  | 0 => (1, 1)\n  | s + 1 => ((a208509Pair s).1 + X * (a208509Pair s).2,\n              (a208509Pair s).1 + (a208509Pair s).2 + 1)\n\n-- u_n for n ≥ 1 (source index)\nnoncomputable def a208509U (n : ℕ) : Polynomial ℤ := (a208509Pair (n - 1)).1\n\n-- v_n for n ≥ 1 (source index)\nnoncomputable def a208509V (n : ℕ) : Polynomial ℤ := (a208509Pair (n - 1)).2\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → ∀ k : ℕ,\n      (a208509V n).coeff k = ((n - 1).choose (2 * k + 1) : ℤ) + (n.choose (2 * k + 1) : ℤ) ∧\n      (a208509U n).coeff k =\n        ((n - 1).choose (2 * k) : ℤ) + (n.choose (2 * k) : ℤ) - (if k = 0 then 1 else 0)) ∧\n  (∀ n : ℕ, 1 ≤ n →\n      (a208509V n).degree = (((n - 1) / 2 : ℕ) : WithBot ℕ) ∧\n      (a208509U n).degree = ((n / 2 : ℕ) : WithBot ℕ))\n",
+    "state": "preparing",
+    "target_digest": "18caa47d467a1cfe7732c309fae6aeecf68a59362526f01bb9b8a150e8e7f64e"
+  },
+  "target_id": "proposition"
+}
